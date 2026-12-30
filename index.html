@@ -324,6 +324,167 @@
             color: var(--term);
             font-weight: 700;
         }
+
+        /* ---------- interactive image viewer ---------- */
+        .img-viewer-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .img-viewer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .img-ctrl-btn {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--line);
+            background: var(--cream);
+            color: var(--ink);
+            cursor: pointer;
+            transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .img-ctrl-btn:hover {
+            background: var(--paper);
+            border-color: var(--red);
+        }
+        .img-ctrl-btn:active {
+            transform: scale(0.96);
+        }
+        .img-ctrl-btn.danger {
+            background: var(--red-soft);
+            border-color: var(--red-edge);
+            color: var(--red-text);
+        }
+        .img-ctrl-btn.danger:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+        .img-ctrl-btn.primary {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+        .img-ctrl-btn.primary:hover {
+            background: #991b1b;
+            border-color: #991b1b;
+        }
+        .img-zoom-badge {
+            font-family: var(--font-code);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            min-width: 48px;
+            text-align: center;
+            direction: ltr;
+        }
+        .img-scroll-box {
+            direction: ltr;
+            overflow: auto;
+            max-height: 520px;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            background: var(--bg);
+            padding: 12px;
+            text-align: center;
+            cursor: zoom-in;
+        }
+        .img-scroll-box.is-zoomed {
+            cursor: grab;
+        }
+        .img-scroll-box.is-dragging {
+            cursor: grabbing;
+            user-select: none;
+        }
+        .img-scroll-box img {
+            display: inline-block;
+            width: 100%;
+            max-width: none;
+            height: auto;
+            border-radius: 10px;
+            transition: width .12s ease;
+            vertical-align: middle;
+        }
+        .img-fallback {
+            padding: 24px;
+            direction: rtl;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .img-fallback a {
+            color: var(--red-text);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* ---------- fullscreen lightbox modal ---------- */
+        .img-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(18, 13, 10, 0.9);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 12px;
+        }
+        .img-modal.hidden {
+            display: none;
+        }
+        .img-modal-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--paper);
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 16px;
+            box-shadow: var(--shadow);
+        }
+        .img-modal-viewport {
+            flex: 1;
+            min-height: 0;
+            direction: ltr;
+            overflow: auto;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            background: rgba(10, 8, 6, 0.55);
+            padding: 20px;
+            text-align: center;
+            cursor: zoom-in;
+        }
+        .img-modal-viewport.is-zoomed {
+            cursor: grab;
+        }
+        .img-modal-viewport.is-dragging {
+            cursor: grabbing;
+            user-select: none;
+        }
+        .img-modal-viewport img {
+            display: inline-block;
+            max-width: none;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            transition: width .12s ease;
+            vertical-align: middle;
+        }
     </style>
 </head>
 <body>
@@ -349,7 +510,44 @@
         </div>
     </header>
 
-    <div class="bg-[var(--paper)] border-b-2 border-[var(--line)] px-4 py-2"><nav class="tabs-nav"><button class="tab-btn active" onclick="show(0)">01. מה זה ולמה</button><button class="tab-btn" onclick="show(1)">02. מצבי משתמש</button><button class="tab-btn" onclick="show(2)">03. מה קורה בלי</button><button class="tab-btn" onclick="show(3)">04. סימולטור הגשר הלוגי</button></nav></div><main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6"><div class="step-container space-y-6"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מה זה ראוטר על מקל?</h2><div class="text-base leading-8 space-y-2"><p>כל VLAN הוא כמו <b>כיתה נפרדת</b> עם דלת סגורה. מחשבים באותה כיתה מדברים ביניהם, אבל לא עם כיתה אחרת.</p><p>הראוטר הוא <b>המסדרון</b> שמחבר בין הכיתות. הוא מחובר למתג בכבל <b>אחד</b>, ולכן קוראים לזה "ראוטר על מקל".</p></div></div><div class="sim-card"><h2 class="text-xl font-bold mb-3">מה המטרה?</h2><div class="text-base leading-8 space-y-2"><p><b>לאפשר למחשבים מ־VLAN שונים לדבר</b>, ולחסוך כבלים ויציאות בראוטר.</p><p><b>תת־ממשק:</b> מחלקים יציאה אחת לכמה יציאות "וירטואליות", אחת לכל VLAN: <span class="code-font">G0/0.10</span> ו־<span class="code-font">G0/0.20</span>.</p><p><b>שער ברירת מחדל:</b> הכתובת בראוטר שאליה המחשב שולח כל מה שמיועד לרשת אחרת.</p><p><b>Trunk:</b> הכבל שמעביר כמה VLAN יחד. <b>תג 802.1Q</b> הוא המדבקה שאומרת לאיזה VLAN שייכת ההודעה.</p></div></div></div><div class="step-container space-y-6 hidden"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מצבי המשתמש בראוטר</h2><div class="text-base leading-8 space-y-2"><p>ככל שיורדים ברשימה, מותר לשנות יותר.</p><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>User EXEC</b> <span class="code-font">Router&gt;</span><br>רק להסתכל, בדיקות בסיסיות. פקודה לדוגמה: <span class="code-font">enable</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Privileged EXEC</b> <span class="code-font">Router#</span><br>לראות את כל ההגדרות. פקודה לדוגמה: <span class="code-font">configure terminal</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Global Config</b> <span class="code-font">Router(config)#</span><br>לשנות הגדרות בראוטר. פקודה לדוגמה: <span class="code-font">interface g0/0.10</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Sub-interface</b> <span class="code-font">Router(config-subif)#</span><br>להגדיר VLAN אחד. פקודה לדוגמה: <span class="code-font">encapsulation dot1Q 10</span></div></div></div><div class="sim-card"><h2 class="text-xl font-bold mb-3">ההגדרה המלאה, לפי הסדר</h2><div class="text-base leading-8 space-y-2"><pre dir="ltr" class="code-font text-sm w-full overflow-x-auto" style="display:block">enable
+    <div class="bg-[var(--paper)] border-b-2 border-[var(--line)] px-4 py-2"><nav class="tabs-nav"><button class="tab-btn active" onclick="show(0)">01. מה זה ולמה</button><button class="tab-btn" onclick="show(1)">02. מצבי משתמש</button><button class="tab-btn" onclick="show(2)">03. מה קורה בלי</button><button class="tab-btn" onclick="show(3)">04. סימולטור הגשר הלוגי</button></nav></div>
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="step-container space-y-6">
+            <div class="sim-card"><h2 class="text-xl font-bold mb-3">מה זה ראוטר על מקל?</h2><div class="text-base leading-8 space-y-2"><p>כל VLAN הוא כמו <b>כיתה נפרדת</b> עם דלת סגורה. מחשבים באותה כיתה מדברים ביניהם, אבל לא עם כיתה אחרת.</p><p>הראוטר הוא <b>המסדרון</b> שמחבר בין הכיתות. הוא מחובר למתג בכבל <b>אחד</b>, ולכן קוראים לזה "ראוטר על מקל".</p></div></div>
+            <div class="sim-card"><h2 class="text-xl font-bold mb-3">מה המטרה?</h2><div class="text-base leading-8 space-y-2"><p><b>לאפשר למחשבים מ־VLAN שונים לדבר</b>, ולחסוך כבלים ויציאות בראוטר.</p><p><b>תת־ממשק:</b> מחלקים יציאה אחת לכמה יציאות "וירטואליות", אחת לכל VLAN: <span class="code-font">G0/0.10</span> ו־<span class="code-font">G0/0.20</span>.</p><p><b>שער ברירת מחדל:</b> הכתובת בראוטר שאליה המחשב שולח כל מה שמיועד לרשת אחרת.</p><p><b>Trunk:</b> הכבל שמעביר כמה VLAN יחד. <b>תג 802.1Q</b> הוא המדבקה שאומרת לאיזה VLAN שייכת ההודעה.</p></div></div>
+
+            <!-- Interactive Image Card -->
+            <div class="sim-card" id="introImgCard">
+                <div class="img-viewer-toolbar">
+                    <div>
+                        <h2 class="text-xl font-bold">תרשים המחשה: ראוטר על מקל</h2>
+                        <p class="text-xs text-[var(--muted)] mt-1">אפשר לגלול, להגדיל (בכפתורים, ב־Ctrl + גלגלת או בלחיצה על התמונה) ולסגור.</p>
+                    </div>
+                    <div class="img-viewer-controls">
+                        <button type="button" class="img-ctrl-btn" id="inlineZoomOut" title="הקטן">−</button>
+                        <span class="img-zoom-badge" id="inlineZoomVal">100%</span>
+                        <button type="button" class="img-ctrl-btn" id="inlineZoomIn" title="הגדל">+</button>
+                        <button type="button" class="img-ctrl-btn" id="inlineZoomReset" title="איפוס זום">איפוס</button>
+                        <button type="button" class="img-ctrl-btn primary" id="openImgModalBtn">הגדל במסך מלא</button>
+                        <button type="button" class="img-ctrl-btn danger" id="closeInlineImgBtn">× סגירה</button>
+                    </div>
+                </div>
+                <div class="img-scroll-box" id="inlineImgBox">
+                    <img id="inlineImg" src="https://lh3.googleusercontent.com/d/1HiWoecV_l0hhISnfCdE3U4DQbk026KXI" alt="תרשים המחשה - ראוטר על מקל" draggable="false">
+                    <div class="img-fallback hidden" id="inlineImgFallback">
+                        לא ניתן לטעון את התמונה ישירות. ודאו שההרשאה בקובץ מוגדרת ל־"כל מי שיש לו את הקישור יכול לצפות", או
+                        <a href="https://drive.google.com/file/d/1HiWoecV_l0hhISnfCdE3U4DQbk026KXI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">פתחו את התמונה ב־Google Drive</a>.
+                    </div>
+                </div>
+            </div>
+            <div class="sim-card hidden" id="introImgRestore">
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                    <span class="text-sm font-bold text-[var(--muted)]">תרשים ההמחשה הוסתר.</span>
+                    <button type="button" class="img-ctrl-btn primary" id="restoreInlineImgBtn">הצג תמונה</button>
+                </div>
+            </div>
+        </div>
+        <div class="step-container space-y-6 hidden"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מצבי המשתמש בראוטר</h2><div class="text-base leading-8 space-y-2"><p>ככל שיורדים ברשימה, מותר לשנות יותר.</p><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>User EXEC</b> <span class="code-font">Router&gt;</span><br>רק להסתכל, בדיקות בסיסיות. פקודה לדוגמה: <span class="code-font">enable</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Privileged EXEC</b> <span class="code-font">Router#</span><br>לראות את כל ההגדרות. פקודה לדוגמה: <span class="code-font">configure terminal</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Global Config</b> <span class="code-font">Router(config)#</span><br>לשנות הגדרות בראוטר. פקודה לדוגמה: <span class="code-font">interface g0/0.10</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Sub-interface</b> <span class="code-font">Router(config-subif)#</span><br>להגדיר VLAN אחד. פקודה לדוגמה: <span class="code-font">encapsulation dot1Q 10</span></div></div></div><div class="sim-card"><h2 class="text-xl font-bold mb-3">ההגדרה המלאה, לפי הסדר</h2><div class="text-base leading-8 space-y-2"><pre dir="ltr" class="code-font text-sm w-full overflow-x-auto" style="display:block">enable
 configure terminal
 interface g0/0
 no shutdown
@@ -359,166 +557,189 @@ ip address 192.168.10.1 255.255.255.0
 interface g0/0.20
 encapsulation dot1Q 20
 ip address 192.168.20.1 255.255.255.0
-end</pre><p>ובמתג, ביציאה שמחוברת לראוטר: <span class="code-font">switchport mode trunk</span></p></div></div></div><div class="step-container space-y-6 hidden"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מה קורה אם אין ראוטר?</h2><div class="text-base leading-8 space-y-2"><p>✅ PC1 ו־PC2 (שניהם ב־VLAN 10) <b>ממשיכים לדבר</b>, כי המתג מספיק.</p><p>❌ PC1 ו־PC3 (VLAN שונים) <b>לא יכולים לדבר</b>. ה־ping נכשל.</p><p><b>למה?</b> PC1 מחפש את שער ברירת המחדל, ואף אחד לא עונה. המתג (שכבה 2) לא מעביר בין VLAN.</p><p><b>יש פתרון אחר?</b> כן, מתג שכבה 3 שיודע לנתב בעצמו.</p><p><b>נסו בעצמכם:</b> בסימולטור הסירו את הסימון "יש ראוטר" ושלחו חבילה.</p></div></div></div><!-- STEP 3 -->
-            <div class="step-container space-y-6 hidden">
-                <div class="bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl p-6 md:p-8 shadow-sm">
-                    <div class="sim-card sim-main border-0 shadow-none p-0">
-                        <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
-                            <h2 class="text-xl font-bold text-[var(--ink)]">סימולטור הגשר הלוגי — מסע החבילה בין ה-VLANים</h2>
-                            <div class="px-4 py-2 bg-[var(--cream)] border-2 border-[var(--line)] rounded-xl text-xs font-bold">מסלול צפוי: <span id="routeInfo">חוצה VLANים — עובר דרך R1</span></div>
-                        </div>
-
-                        <!-- במת הסימולציה -->
-                        <div class="sim-stage" id="simStage">
-                            <div class="topo-area" id="topoArea">
-                                <div class="zone v10"><span class="zone-chip">VLAN 10 · 192.168.10.0/24</span></div>
-                                <div class="zone v20"><span class="zone-chip">VLAN 20 · 192.168.20.0/24</span></div>
-
-                                <svg class="topo-svg" viewBox="0 0 100 100" preserveAspectRatio="none" id="svgLines"></svg>
-
-                                <div class="node router" id="node-router" style="left:50%;top:14%;">
-                                    <div class="icon-box">
-                                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" fill="currentColor" fill-opacity=".1"/><path d="M13 24h22M17.5 19.5L13 24l4.5 4.5M30.5 19.5L35 24l-4.5 4.5M24 13v22M19.5 17.5L24 13l4.5 4.5M19.5 30.5L24 35l4.5-4.5"/></svg>
-                                    </div>
-                                    <div class="label">R1 · Router</div>
-                                    <div class="sub">Gi0/0.10 · Gi0/0.20</div>
-                                </div>
-
-                                <div class="node switch" id="node-switch" style="left:50%;top:46%;">
-                                    <div class="icon-box">
-                                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="18" rx="4" fill="currentColor" fill-opacity=".13"/><path d="M11 26v3M17 26v3M23 26v3M29 26v3M35 26v3" stroke-width="3.4"/><path d="M13 10h22M17 6.5L13.5 10 17 13.5M31 6.5L34.5 10 31 13.5"/><path d="M13 40h22M17 36.5L13.5 40 17 43.5M31 36.5L34.5 40 31 43.5"/></svg>
-                                    </div>
-                                    <div class="label">SW1 · Switch</div>
-                                    <div class="sub">Layer 2</div>
-                                </div>
-
-                                <div class="node pc" id="node-pc1" data-key="pc1" style="left:12%;top:78%;">
-                                    <div class="role-badge"></div>
-                                    <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
-                                    <div class="label">PC1</div>
-                                    <div class="sub">192.168.10.10</div>
-                                </div>
-                                <div class="node pc" id="node-pc2" data-key="pc2" style="left:35%;top:78%;">
-                                    <div class="role-badge"></div>
-                                    <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
-                                    <div class="label">PC2</div>
-                                    <div class="sub">192.168.10.11</div>
-                                </div>
-                                <div class="node pc vlan20" id="node-pc3" data-key="pc3" style="left:65%;top:78%;">
-                                    <div class="role-badge"></div>
-                                    <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
-                                    <div class="label">PC3</div>
-                                    <div class="sub">192.168.20.10</div>
-                                </div>
-                                <div class="node pc vlan20" id="node-pc4" data-key="pc4" style="left:88%;top:78%;">
-                                    <div class="role-badge"></div>
-                                    <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
-                                    <div class="label">PC4</div>
-                                    <div class="sub">192.168.20.11</div>
-                                </div>
-
-                                <div class="link-label" style="left:50%;top:30%;">Trunk 802.1Q</div>
-
-                                <!-- החבילה הנעה -->
-                                <div class="pk" id="packetMarker">
-                                    <div class="pk-head"><span>PACKET</span><span class="pk-tag" id="pkTag">No Tag</span></div>
-                                    <div class="pk-body">
-                                        <div class="pk-row"><span class="k">Src IP</span><span class="v" id="pkSrcIp">—</span></div>
-                                        <div class="pk-row"><span class="k">Dst IP</span><span class="v" id="pkDstIp">—</span></div>
-                                        <div class="pk-row"><span class="k">Dst MAC</span><span class="v" id="pkDstMac">—</span></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- מעטפת החבילה -->
-                            <aside class="env-panel">
-                                <h3 class="font-extrabold text-sm">מעטפת החבילה</h3>
-                                <p class="text-xs text-[var(--muted)]">כך נראית החבילה ברגע זה.</p>
-                                <div class="frame-outer">
-                                    <div class="frame-title">ETHERNET FRAME · Layer 2</div>
-                                    <div class="frame-field"><span class="k">Src MAC</span><span class="v" id="fSrcMac">—</span></div>
-                                    <div class="frame-field"><span class="k">Dst MAC</span><span class="v" id="fDstMac">—</span></div>
-
-                                    <div class="vlan-tag-block" id="vlanTagBlock">
-                                        <span>802.1Q Tag</span>
-                                        <span id="vlanTagVal">Untagged</span>
-                                    </div>
-
-                                    <div class="ip-inner">
-                                        <div class="frame-title">IP PACKET · Layer 3</div>
-                                        <div class="frame-field"><span class="k">Src IP</span><span class="v" id="fSrcIp">—</span></div>
-                                        <div class="frame-field"><span class="k">Dst IP</span><span class="v" id="fDstIp">—</span></div>
-                                    </div>
-                                </div>
-                            </aside>
-                        </div>
-
-                        <!-- לוח בקרה -->
-                        <div class="ctrl-bar mt-6">
-                            <div class="ctrl-row">
-                                <div class="pick">
-                                    <label for="srcSelect">מקור</label>
-                                    <select id="srcSelect">
-                                        <option value="pc1">PC1 · VLAN 10</option>
-                                        <option value="pc2">PC2 · VLAN 10</option>
-                                        <option value="pc3">PC3 · VLAN 20</option>
-                                        <option value="pc4">PC4 · VLAN 20</option>
-                                    </select>
-                                </div>
-                                <span class="text-[var(--red)] font-bold">◄</span>
-                                <div class="pick">
-                                    <label for="dstSelect">יעד</label>
-                                    <select id="dstSelect">
-                                        <option value="pc3">PC3 · VLAN 20</option>
-                                        <option value="pc1">PC1 · VLAN 10</option>
-                                        <option value="pc2">PC2 · VLAN 10</option>
-                                        <option value="pc4">PC4 · VLAN 20</option>
-                                    </select>
-                                </div>
-                                <label class="text-sm font-bold flex gap-2"><input type="checkbox" id="routerChk" checked> יש ראוטר</label>
-<button class="sim-btn btn-primary" id="sendBtn">שלח חבילה</button>
-                                <button class="sim-btn btn-ghost" id="resetBtn">איפוס</button>
-                            </div>
-
-                            <div class="ctrl-row">
-                                <button class="sim-btn btn-ghost" id="prevBtn" disabled>שלב קודם</button>
-                                <button class="sim-btn btn-dark" id="playBtn" disabled>הפעל</button>
-                                <button class="sim-btn btn-ghost" id="nextBtn" disabled>שלב הבא</button>
-                                <label class="flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="checkbox" id="autoChk" checked class="accent-[var(--red)]"> תנועה אוטומטית</label>
-                            </div>
-
-                            <div class="dots" id="stepDots"></div>
-
-                            <div class="step-note" id="stepNote">
-                                <div class="sn-num" id="snNum">▶</div>
-                                <div>
-                                    <div class="font-extrabold text-sm mb-1"><span id="snTitle">מוכנים להתחיל?</span><span class="text-xs text-[var(--muted)] mr-2" id="snMeta"></span></div>
-                                    <div class="text-xs font-medium leading-relaxed" id="snText">בחרו מקור ויעד ולחצו שלח חבילה.</div>
-                                </div>
-                            </div>
-                        </div>
+end</pre><p>ובמתג, ביציאה שמחוברת לראוטר: <span class="code-font">switchport mode trunk</span></p></div></div></div>
+        <div class="step-container space-y-6 hidden"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מה קורה אם אין ראוטר?</h2><div class="text-base leading-8 space-y-2"><p>✅ PC1 ו־PC2 (שניהם ב־VLAN 10) <b>ממשיכים לדבר</b>, כי המתג מספיק.</p><p>❌ PC1 ו־PC3 (VLAN שונים) <b>לא יכולים לדבר</b>. ה־ping נכשל.</p><p><b>למה?</b> PC1 מחפש את שער ברירת המחדל, ואף אחד לא עונה. המתג (שכבה 2) לא מעביר בין VLAN.</p><p><b>יש פתרון אחר?</b> כן, מתג שכבה 3 שיודע לנתב בעצמו.</p><p><b>נסו בעצמכם:</b> בסימולטור הסירו את הסימון "יש ראוטר" ושלחו חבילה.</p></div></div></div>
+        <!-- STEP 3 -->
+        <div class="step-container space-y-6 hidden">
+            <div class="bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl p-6 md:p-8 shadow-sm">
+                <div class="sim-card sim-main border-0 shadow-none p-0">
+                    <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
+                        <h2 class="text-xl font-bold text-[var(--ink)]">סימולטור הגשר הלוגי — מסע החבילה בין ה-VLANים</h2>
+                        <div class="px-4 py-2 bg-[var(--cream)] border-2 border-[var(--line)] rounded-xl text-xs font-bold">מסלול צפוי: <span id="routeInfo">חוצה VLANים — עובר דרך R1</span></div>
                     </div>
 
-                    <!-- CLI -->
-                    <div class="sim-card mt-6">
-                        <h2 class="text-lg font-bold mb-3">תרגול שורת פקודות Cisco IOS — R1</h2>
-                        <p class="text-sm mb-2">הקלידו פקודה ולחצו Enter. הסדר המלא נמצא בלשונית 02.</p>
-<div class="term">
-                            <div class="term-bar"><div class="term-dots"><i></i><i></i><i></i></div></div>
-                            <div class="terminal" id="terminal">
-                            <div class="ln">R1 con0 is now available</div>
-                            <div class="ln">Press RETURN to get started.</div>
-                            <div class="prompt-line">
-                                <span class="prompt-text" id="promptText">Router&gt;</span>
-                                <input type="text" id="cliInput" autocomplete="off" spellcheck="false">
+                    <!-- במת הסימולציה -->
+                    <div class="sim-stage" id="simStage">
+                        <div class="topo-area" id="topoArea">
+                            <div class="zone v10"><span class="zone-chip">VLAN 10 · 192.168.10.0/24</span></div>
+                            <div class="zone v20"><span class="zone-chip">VLAN 20 · 192.168.20.0/24</span></div>
+
+                            <svg class="topo-svg" viewBox="0 0 100 100" preserveAspectRatio="none" id="svgLines"></svg>
+
+                            <div class="node router" id="node-router" style="left:50%;top:14%;">
+                                <div class="icon-box">
+                                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" fill="currentColor" fill-opacity=".1"/><path d="M13 24h22M17.5 19.5L13 24l4.5 4.5M30.5 19.5L35 24l-4.5 4.5M24 13v22M19.5 17.5L24 13l4.5 4.5M19.5 30.5L24 35l4.5-4.5"/></svg>
+                                </div>
+                                <div class="label">R1 · Router</div>
+                                <div class="sub">Gi0/0.10 · Gi0/0.20</div>
+                            </div>
+
+                            <div class="node switch" id="node-switch" style="left:50%;top:46%;">
+                                <div class="icon-box">
+                                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="18" rx="4" fill="currentColor" fill-opacity=".13"/><path d="M11 26v3M17 26v3M23 26v3M29 26v3M35 26v3" stroke-width="3.4"/><path d="M13 10h22M17 6.5L13.5 10 17 13.5M31 6.5L34.5 10 31 13.5"/><path d="M13 40h22M17 36.5L13.5 40 17 43.5M31 36.5L34.5 40 31 43.5"/></svg>
+                                </div>
+                                <div class="label">SW1 · Switch</div>
+                                <div class="sub">Layer 2</div>
+                            </div>
+
+                            <div class="node pc" id="node-pc1" data-key="pc1" style="left:12%;top:78%;">
+                                <div class="role-badge"></div>
+                                <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
+                                <div class="label">PC1</div>
+                                <div class="sub">192.168.10.10</div>
+                            </div>
+                            <div class="node pc" id="node-pc2" data-key="pc2" style="left:35%;top:78%;">
+                                <div class="role-badge"></div>
+                                <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
+                                <div class="label">PC2</div>
+                                <div class="sub">192.168.10.11</div>
+                            </div>
+                            <div class="node pc vlan20" id="node-pc3" data-key="pc3" style="left:65%;top:78%;">
+                                <div class="role-badge"></div>
+                                <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
+                                <div class="label">PC3</div>
+                                <div class="sub">192.168.20.10</div>
+                            </div>
+                            <div class="node pc vlan20" id="node-pc4" data-key="pc4" style="left:88%;top:78%;">
+                                <div class="role-badge"></div>
+                                <div class="icon-box"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="3.5" fill="currentColor" fill-opacity=".13"/><path d="M17 41h14M24 32v9"/><path d="M12 14h8" stroke-opacity=".55"/></svg></div>
+                                <div class="label">PC4</div>
+                                <div class="sub">192.168.20.11</div>
+                            </div>
+
+                            <div class="link-label" style="left:50%;top:30%;">Trunk 802.1Q</div>
+
+                            <!-- החבילה הנעה -->
+                            <div class="pk" id="packetMarker">
+                                <div class="pk-head"><span>PACKET</span><span class="pk-tag" id="pkTag">No Tag</span></div>
+                                <div class="pk-body">
+                                    <div class="pk-row"><span class="k">Src IP</span><span class="v" id="pkSrcIp">—</span></div>
+                                    <div class="pk-row"><span class="k">Dst IP</span><span class="v" id="pkDstIp">—</span></div>
+                                    <div class="pk-row"><span class="k">Dst MAC</span><span class="v" id="pkDstMac">—</span></div>
+                                </div>
                             </div>
                         </div>
+
+                        <!-- מעטפת החבילה -->
+                        <aside class="env-panel">
+                            <h3 class="font-extrabold text-sm">מעטפת החבילה</h3>
+                            <p class="text-xs text-[var(--muted)]">כך נראית החבילה ברגע זה.</p>
+                            <div class="frame-outer">
+                                <div class="frame-title">ETHERNET FRAME · Layer 2</div>
+                                <div class="frame-field"><span class="k">Src MAC</span><span class="v" id="fSrcMac">—</span></div>
+                                <div class="frame-field"><span class="k">Dst MAC</span><span class="v" id="fDstMac">—</span></div>
+
+                                <div class="vlan-tag-block" id="vlanTagBlock">
+                                    <span>802.1Q Tag</span>
+                                    <span id="vlanTagVal">Untagged</span>
+                                </div>
+
+                                <div class="ip-inner">
+                                    <div class="frame-title">IP PACKET · Layer 3</div>
+                                    <div class="frame-field"><span class="k">Src IP</span><span class="v" id="fSrcIp">—</span></div>
+                                    <div class="frame-field"><span class="k">Dst IP</span><span class="v" id="fDstIp">—</span></div>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- לוח בקרה -->
+                    <div class="ctrl-bar mt-6">
+                        <div class="ctrl-row">
+                            <div class="pick">
+                                <label for="srcSelect">מקור</label>
+                                <select id="srcSelect">
+                                    <option value="pc1">PC1 · VLAN 10</option>
+                                    <option value="pc2">PC2 · VLAN 10</option>
+                                    <option value="pc3">PC3 · VLAN 20</option>
+                                    <option value="pc4">PC4 · VLAN 20</option>
+                                </select>
+                            </div>
+                            <span class="text-[var(--red)] font-bold">◄</span>
+                            <div class="pick">
+                                <label for="dstSelect">יעד</label>
+                                <select id="dstSelect">
+                                    <option value="pc3">PC3 · VLAN 20</option>
+                                    <option value="pc1">PC1 · VLAN 10</option>
+                                    <option value="pc2">PC2 · VLAN 10</option>
+                                    <option value="pc4">PC4 · VLAN 20</option>
+                                </select>
+                            </div>
+                            <label class="text-sm font-bold flex gap-2"><input type="checkbox" id="routerChk" checked> יש ראוטר</label>
+                            <button class="sim-btn btn-primary" id="sendBtn">שלח חבילה</button>
+                            <button class="sim-btn btn-ghost" id="resetBtn">איפוס</button>
+                        </div>
+
+                        <div class="ctrl-row">
+                            <button class="sim-btn btn-ghost" id="prevBtn" disabled>שלב קודם</button>
+                            <button class="sim-btn btn-dark" id="playBtn" disabled>הפעל</button>
+                            <button class="sim-btn btn-ghost" id="nextBtn" disabled>שלב הבא</button>
+                            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="checkbox" id="autoChk" checked class="accent-[var(--red)]"> תנועה אוטומטית</label>
+                        </div>
+
+                        <div class="dots" id="stepDots"></div>
+
+                        <div class="step-note" id="stepNote">
+                            <div class="sn-num" id="snNum">▶</div>
+                            <div>
+                                <div class="font-extrabold text-sm mb-1"><span id="snTitle">מוכנים להתחיל?</span><span class="text-xs text-[var(--muted)] mr-2" id="snMeta"></span></div>
+                                <div class="text-xs font-medium leading-relaxed" id="snText">בחרו מקור ויעד ולחצו שלח חבילה.</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- CLI -->
+                <div class="sim-card mt-6">
+                    <h2 class="text-lg font-bold mb-3">תרגול שורת פקודות Cisco IOS — R1</h2>
+                    <p class="text-sm mb-2">הקלידו פקודה ולחצו Enter. הסדר המלא נמצא בלשונית 02.</p>
+                    <div class="term">
+                        <div class="term-bar"><div class="term-dots"><i></i><i></i><i></i></div></div>
+                        <div class="terminal" id="terminal">
+                        <div class="ln">R1 con0 is now available</div>
+                        <div class="ln">Press RETURN to get started.</div>
+                        <div class="prompt-line">
+                            <span class="prompt-text" id="promptText">Router&gt;</span>
+                            <input type="text" id="cliInput" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                    </div>
                 </div>
-</main>
+            </div>
+        </div>
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div class="img-modal hidden" id="imgModal" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת של התמונה">
+        <div class="img-modal-bar">
+            <span class="font-bold text-sm">תרשים המחשה — ראוטר על מקל</span>
+            <div class="img-viewer-controls">
+                <button type="button" class="img-ctrl-btn" id="modalZoomOut" title="הקטן">−</button>
+                <span class="img-zoom-badge" id="modalZoomVal">100%</span>
+                <button type="button" class="img-ctrl-btn" id="modalZoomIn" title="הגדל">+</button>
+                <button type="button" class="img-ctrl-btn" id="modalZoomReset" title="איפוס זום">איפוס</button>
+                <button type="button" class="img-ctrl-btn danger" id="closeImgModalBtn">× סגירה</button>
+            </div>
+        </div>
+        <div class="img-modal-viewport" id="modalImgBox">
+            <img id="modalImg" src="https://lh3.googleusercontent.com/d/1HiWoecV_l0hhISnfCdE3U4DQbk026KXI" alt="תרשים המחשה - ראוטר על מקל" draggable="false">
+            <div class="img-fallback hidden" id="modalImgFallback" style="color:#f8efe7;">
+                לא ניתן לטעון את התמונה ישירות. ודאו שההרשאה בקובץ מוגדרת ל־"כל מי שיש לו את הקישור יכול לצפות", או
+                <a href="https://drive.google.com/file/d/1HiWoecV_l0hhISnfCdE3U4DQbk026KXI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" style="color:#ff9b9b;">פתחו את התמונה ב־Google Drive</a>.
+            </div>
+        </div>
+    </div>
+
 <script>
 function toggleDark(){document.body.classList.toggle("dark")}
 /* ================= SIMULATOR LOGIC ================= */
@@ -560,10 +781,16 @@ function toggleDark(){document.body.classList.toggle("dark")}
                 if(!svg) return;
                 svg.innerHTML = '';
                 addLine('lk-router', RT.x, RT.y, SW.x, SW.y, '#B3261E', 'router');
+                const lkRouter = $('lk-router');
+                if(lkRouter && $('routerChk')) lkRouter.style.display = $('routerChk').checked ? '' : 'none';
                 Object.keys(pcs).forEach(k => {
                     const pc = pcs[k];
                     addLine('lk-' + k, SW.x, SW.y, pc.x, pc.y, pc.vlan === 10 ? '#2C6E9E' : '#B9862F', '');
                 });
+                if(activeLinkId){
+                    const el = document.getElementById(activeLinkId);
+                    if(el) el.classList.add('active');
+                }
             }
             window.drawLinks = drawLinks;
 
@@ -758,14 +985,16 @@ function toggleDark(){document.body.classList.toggle("dark")}
             $('routerChk').addEventListener('change', e => {
                 const on = e.target.checked;
                 $('node-router').style.opacity = on ? 1 : .2;
-                $('lk-router').style.display = on ? '' : 'none';
+                const lkRouter = $('lk-router');
+                if(lkRouter) lkRouter.style.display = on ? '' : 'none';
                 updateRouteInfo(); resetAnim();
             });
+            drawLinks();
             updateRouteInfo();
             resetAnim();
         })();
 
-        
+/* ================= CLI LOGIC ================= */
 const term=document.getElementById('terminal'),pr=document.getElementById('promptText'),inp=document.getElementById('cliInput');
 const P={user:'Router>',priv:'Router#',config:'Router(config)#',if:'Router(config-if)#',sub:'Router(config-subif)#'};
 let mode='user';
@@ -787,6 +1016,166 @@ function show(n){
   document.querySelectorAll('.step-container').forEach((x,i)=>x.classList.toggle('hidden',i!==n));
   document.querySelectorAll('.tab-btn').forEach((x,i)=>x.classList.toggle('active',i===n));
 }
+
+/* ================= IMAGE VIEWER LOGIC ================= */
+        (function(){
+            const $ = id => document.getElementById(id);
+            const MIN_Z = 50, MAX_Z = 400, STEP_Z = 25;
+
+            const introCard = $('introImgCard'), introRestore = $('introImgRestore');
+            const inlineBox = $('inlineImgBox'), inlineImg = $('inlineImg'), inlineZoomVal = $('inlineZoomVal');
+            const modal = $('imgModal'), modalBox = $('modalImgBox'), modalImg = $('modalImg'), modalZoomVal = $('modalZoomVal');
+
+            let inlineZoom = 100;
+            let modalZoom = 100;
+            let baseModalWidth = 900;
+
+            function clampZoom(z){ return Math.min(MAX_Z, Math.max(MIN_Z, z)); }
+
+            function wireFallback(imgEl, fbEl){
+                if(!imgEl || !fbEl) return;
+                imgEl.addEventListener('error', () => {
+                    imgEl.classList.add('hidden');
+                    fbEl.classList.remove('hidden');
+                });
+            }
+            wireFallback(inlineImg, $('inlineImgFallback'));
+            wireFallback(modalImg, $('modalImgFallback'));
+
+            function applyInlineZoom(){
+                inlineImg.style.width = inlineZoom + '%';
+                inlineZoomVal.textContent = inlineZoom + '%';
+                inlineBox.classList.toggle('is-zoomed', inlineZoom > 100);
+            }
+
+            function calcBaseModalWidth(){
+                const style = getComputedStyle(modalBox);
+                const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+                const avail = Math.max(260, modalBox.clientWidth - padX);
+                baseModalWidth = Math.min(avail, 1100);
+            }
+
+            function applyModalZoom(){
+                modalImg.style.width = Math.round(baseModalWidth * (modalZoom / 100)) + 'px';
+                modalZoomVal.textContent = modalZoom + '%';
+                modalBox.classList.toggle('is-zoomed', modalZoom > 100);
+            }
+
+            function setupPan(box, isZoomedFn){
+                let down = false, moved = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+                box.addEventListener('mousedown', e => {
+                    if(e.button !== 0 || !isZoomedFn()) return;
+                    down = true;
+                    moved = false;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    startSL = box.scrollLeft;
+                    startST = box.scrollTop;
+                    box.classList.add('is-dragging');
+                });
+                window.addEventListener('mousemove', e => {
+                    if(!down) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    if(Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                    box.scrollLeft = startSL - dx;
+                    box.scrollTop = startST - dy;
+                });
+                window.addEventListener('mouseup', () => {
+                    if(!down) return;
+                    down = false;
+                    box.classList.remove('is-dragging');
+                    if(moved) setTimeout(() => { moved = false; }, 0);
+                });
+                box.addEventListener('click', e => {
+                    if(moved){
+                        e.preventDefault();
+                        e.stopPropagation();
+                        moved = false;
+                    }
+                }, true);
+            }
+
+            setupPan(inlineBox, () => inlineZoom > 100);
+            setupPan(modalBox, () => modalZoom > 100);
+
+            /* Inline controls */
+            $('inlineZoomIn').addEventListener('click', () => { inlineZoom = clampZoom(inlineZoom + STEP_Z); applyInlineZoom(); });
+            $('inlineZoomOut').addEventListener('click', () => { inlineZoom = clampZoom(inlineZoom - STEP_Z); applyInlineZoom(); });
+            $('inlineZoomReset').addEventListener('click', () => { inlineZoom = 100; applyInlineZoom(); inlineBox.scrollTop = 0; inlineBox.scrollLeft = 0; });
+            $('closeInlineImgBtn').addEventListener('click', () => {
+                introCard.classList.add('hidden');
+                introRestore.classList.remove('hidden');
+            });
+            $('restoreInlineImgBtn').addEventListener('click', () => {
+                introRestore.classList.add('hidden');
+                introCard.classList.remove('hidden');
+            });
+
+            inlineBox.addEventListener('wheel', e => {
+                if(!e.ctrlKey && !e.metaKey) return;
+                e.preventDefault();
+                inlineZoom = clampZoom(inlineZoom + (e.deltaY < 0 ? STEP_Z : -STEP_Z));
+                applyInlineZoom();
+            }, {passive: false});
+
+            function openModal(){
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                modalZoom = 100;
+                requestAnimationFrame(() => {
+                    calcBaseModalWidth();
+                    applyModalZoom();
+                    modalBox.scrollTop = 0;
+                    modalBox.scrollLeft = 0;
+                });
+            }
+            function closeModal(){
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            $('openImgModalBtn').addEventListener('click', openModal);
+            inlineImg.addEventListener('click', () => { if(inlineZoom === 100) openModal(); });
+            $('closeImgModalBtn').addEventListener('click', closeModal);
+
+            /* Modal controls */
+            $('modalZoomIn').addEventListener('click', () => { modalZoom = clampZoom(modalZoom + STEP_Z); applyModalZoom(); });
+            $('modalZoomOut').addEventListener('click', () => { modalZoom = clampZoom(modalZoom - STEP_Z); applyModalZoom(); });
+            $('modalZoomReset').addEventListener('click', () => { modalZoom = 100; applyModalZoom(); modalBox.scrollTop = 0; modalBox.scrollLeft = 0; });
+
+            modalImg.addEventListener('dblclick', () => {
+                modalZoom = modalZoom === 100 ? 200 : 100;
+                applyModalZoom();
+            });
+
+            modalBox.addEventListener('wheel', e => {
+                if(!e.ctrlKey && !e.metaKey) return;
+                e.preventDefault();
+                modalZoom = clampZoom(modalZoom + (e.deltaY < 0 ? STEP_Z : -STEP_Z));
+                applyModalZoom();
+            }, {passive: false});
+
+            modal.addEventListener('click', e => {
+                if(e.target === modal || e.target === modalBox) closeModal();
+            });
+
+            window.addEventListener('resize', () => {
+                if(!modal.classList.contains('hidden')){
+                    calcBaseModalWidth();
+                    applyModalZoom();
+                }
+            });
+
+            document.addEventListener('keydown', e => {
+                if(modal.classList.contains('hidden')) return;
+                if(e.key === 'Escape') closeModal();
+                else if(e.key === '+' || e.key === '='){ modalZoom = clampZoom(modalZoom + STEP_Z); applyModalZoom(); }
+                else if(e.key === '-'){ modalZoom = clampZoom(modalZoom - STEP_Z); applyModalZoom(); }
+            });
+
+            applyInlineZoom();
+        })();
 </script>
 </body>
 </html>
