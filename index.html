@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>שיעור 7 אקדמיית שותפי הרשת</title>
+    <title>ראוטר על מקל</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,10 +326,8 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between overflow-x-hidden relative pb-20">
-
-    <!-- TOP HEADER WITH CRAZY AVATAR -->
-    <header class="bg-[var(--paper)] border-b-2 border-[var(--line)] sticky top-0 z-40 px-4 py-3 shadow-sm">
+<body>
+<header class="bg-[var(--paper)] border-b-2 border-[var(--line)] sticky top-0 z-40 px-4 py-3 shadow-sm">
         <div class="max-w-7xl mx-auto flex justify-between items-center flex-wrap gap-4">
             <div class="flex items-center gap-3">
                 <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[var(--red)] shadow-md flex-shrink-0 bg-white flex items-center justify-center">
@@ -348,241 +344,23 @@
             
             <div class="flex items-center gap-4">
                 <button onclick="toggleDark()" class="px-4 py-2 rounded-xl bg-[var(--paper)] border-2 border-[var(--line)] font-bold text-xs">מצב לילה</button>
-                <div class="flex items-center gap-2 bg-[var(--cream)] border border-[var(--line)] px-3 py-1.5 rounded-xl text-[var(--ink)] shadow-sm">
-                    <span class="text-xs font-bold">XP:</span>
-                    <span class="text-sm font-black code-font text-[var(--red)]" id="xp-counter">0</span>
-                </div>
+                
             </div>
         </div>
     </header>
 
-    <!-- NAVIGATION TABS -->
-    <div class="bg-[var(--paper)] border-b-2 border-[var(--line)] px-4 py-2 sticky top-[73px] z-30">
-        <div class="max-w-7xl mx-auto">
-        <nav class="tabs-nav">
-            <button id="btn-step-1" onclick="switchStep(1)" class="tab-btn active">
-                <span>01. פרדוקס החומה והגשר</span>
-            </button>
-            <button id="btn-step-2" onclick="switchStep(2)" class="tab-btn">
-                <span>02. סוד תתי הממשקים <span class="eng-box text-xs">RoaS</span></span>
-            </button>
-            <button id="btn-step-3" onclick="switchStep(3)" class="tab-btn">
-                <span>03. סימולטור הגשר הלוגי</span>
-            </button>
-            <button id="btn-step-4" onclick="switchStep(4)" class="tab-btn">
-                <span>04. אתגר איתור התקלות <span class="eng-box text-xs">AI</span></span>
-            </button>
-            <button id="btn-step-5" onclick="switchStep(5)" class="tab-btn">
-                <span>05. דוח ביצועים וסיכום</span>
-            </button>
-        </nav>
-        </div>
-    </div>
-
-    <!-- MAIN BODY CONTENT -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
-        <section class="w-full flex flex-col gap-6">
-
-            <!-- STEP 1 -->
-            <div id="step-1" class="step-container space-y-6">
-                <div class="bg-[var(--paper)] rounded-2xl p-6 md:p-8 shadow-sm border-2 border-[var(--line)]">
-                    <div class="flex items-center justify-between border-b-2 border-[var(--line)] pb-4 mb-4">
-                        <h2 class="text-2xl font-black text-[var(--ink)] flex items-center gap-3">
-                            <span>מחשב קצה</span>
-                            <span class="eng-box text-base font-bold">Host / PC / Server</span>
-                        </h2>
-                        <span class="bg-[var(--red-soft)] text-[var(--red-text)] text-sm font-extrabold px-4 py-1.5 rounded-full border border-[var(--red-edge)]">אתגר הארכיטקטורה</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div class="lg:col-span-8 space-y-5">
-                            <div class="bg-[var(--cream)] border-2 border-[var(--line)] rounded-2xl p-6 text-right">
-                                <h3 class="text-[var(--red-text)] font-extrabold text-xl mb-3">פרדוקס החומה והגשר</h3>
-                                <p class="text-base text-[var(--ink)] leading-relaxed font-medium">
-                                    בשיעור 4 בנינו חומות אבטחה מעולות. חילקנו את המתג 
-                                    <span class="eng-box text-sm">Switch</span> 
-                                    לרשת 
-                                    <span class="eng-box text-sm">VLAN 10 HR</span> 
-                                    ולרשת 
-                                    <span class="eng-box text-sm">VLAN 20 R&D</span>. 
-                                    אף מחלקה לא יכולה להציץ או להאזין לשנייה ברמת שכבה 2.
-                                    <br><br>
-                                    אבל כעת המנכ"ל מוציא הנחיה חדשה: מחלקת משאבי אנוש חייבת לקבל גישה לשרת הפיתוח החדש שנמצא בתוך רשת הפיתוח. אנחנו לא רוצים לבטל את החלוקה לרשתות ולחזור לרשת פתוחה ופרוצה. איך מאפשרים לשתי רשתות מבודדות לדבר זו עם זו בצורה מבוקרת ומאובטחת?
-                                </p>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <div class="bg-[var(--paper)] border-2 border-[var(--line)] p-5 rounded-xl">
-                                    <h4 class="text-[var(--red-text)] font-extrabold text-base mb-2">למה אי אפשר לעשות את זה במתג?</h4>
-                                    <p class="text-sm text-[var(--muted)] leading-relaxed font-medium">
-                                        מתג רגיל 
-                                        <span class="eng-box text-xs">Layer 2 Switch</span> 
-                                        עיוור לכתובות 
-                                        <span class="eng-box text-xs">IP</span>. 
-                                        הוא עובד רק עם תגיות רשת וכתובות 
-                                        <span class="eng-box text-xs">MAC</span>. 
-                                        הוא מתוכנת לחסום מעבר מידע בין רשתות מופרדות ללא יוצא מן הכלל.
-                                    </p>
-                                </div>
-                                <div class="bg-[var(--paper)] border-2 border-[var(--line)] p-5 rounded-xl">
-                                    <h4 class="text-[var(--red-text)] font-extrabold text-base mb-2">הנתב כשומר הסף בשכבה 3</h4>
-                                    <p class="text-sm text-[var(--muted)] leading-relaxed font-medium">
-                                        הנתב 
-                                        <span class="eng-box text-xs">Router</span> 
-                                        מבין כתובות 
-                                        <span class="eng-box text-xs">IP</span> 
-                                        וניתוב. הוא יכול לשמש כמשמר גבול המחבר בין שתי המדינות השונות. חבילה שרוצה לעבור תעלה לנתב, תעבור בדיקה ביטחונית ותוזרם ליעדה.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-4 bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl p-5 flex flex-col justify-between text-sm font-semibold text-[var(--muted)] space-y-4">
-                            <div class="space-y-4 border-b-2 border-[var(--line)] pb-4">
-                                <div class="flex justify-between items-center">
-                                    <span>שכבת מודל התקשורת:</span>
-                                    <span class="eng-box font-bold text-xs">Layers 7 - 1</span>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span>יחידת מידע:</span>
-                                    <span class="eng-box font-bold text-xs">Data / Segment</span>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span>תפקיד עיקרי:</span>
-                                    <span class="font-bold text-[var(--ink)] text-sm">מקור או יעד</span>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span>מזהה רשת:</span>
-                                    <span class="eng-box font-bold text-xs">IP & Hostname</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-[var(--cream)] p-4 rounded-xl border-2 border-[var(--line)]">
-                                <span class="text-xs font-bold text-[var(--muted)] block mb-1">פרוטוקולי יישום</span>
-                                <span class="eng-box font-extrabold text-xs">HTTP, HTTPS, FTP, DNS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-8 bg-[var(--cream)] border-2 border-[var(--line)] rounded-2xl p-6">
-                        <h4 class="text-[var(--red-text)] font-extrabold text-lg mb-3">שאלה אסטרטגית של השותפים</h4>
-                        <p class="text-sm text-[var(--ink)] font-bold mb-4">אם יש לנו 50 רשתות נפרדות, האם נצטרך למתוח 50 כבלים פיזיים נפרדים מהמתג אל הנתב?</p>
-                        <div class="flex flex-col gap-3">
-                            <button onclick="answerScenario(1)" class="bg-[var(--paper)] hover:bg-[var(--red-soft)] text-right border-2 border-[var(--line)] text-[var(--ink)] text-sm px-5 py-3 rounded-xl font-bold transition-all shadow-sm">כן, חייב כבל פיזי בודד עבור כל רשת נפרדת כדי למנוע ערבוב אותות.</button>
-                            <button onclick="answerScenario(2)" class="bg-[var(--paper)] hover:bg-[var(--red-soft)] text-right border-2 border-[var(--line)] text-[var(--ink)] text-sm px-5 py-3 rounded-xl font-bold transition-all shadow-sm">ממש לא. נשתמש בכבל פיזי יחיד המוגדר כערוץ ראשי, ונפצל את יציאת הנתב לוגית לתתי-ממשקים. פתרון המכונה <span class="eng-box text-xs">Router on a Stick</span>.</button>
-                        </div>
-                        <div id="scenario-feedback" class="mt-4 hidden p-4 rounded-xl text-sm font-bold border-2"></div>
-                    </div>
-                </div>
-                
-                <div class="flex justify-end">
-                    <button onclick="switchStep(2)" class="sim-btn btn-primary text-base px-8 py-3.5">
-                        <span>גלה את פלא ה-Router on a Stick</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- STEP 2 -->
-            <div id="step-2" class="step-container space-y-6 hidden">
-                <div class="bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl p-6 md:p-8 shadow-sm">
-                    <span class="text-[var(--red-text)] text-xs font-extrabold uppercase tracking-wider">תיאוריה חיונית</span>
-                    <h2 class="text-2xl font-black text-[var(--ink)] mt-1 mb-4 flex items-center gap-2">
-                        <span>סוד תתי הממשקים</span>
-                        <span class="eng-box text-lg">Router on a Stick</span>
-                    </h2>
-                    
-                    <p class="text-[var(--muted)] leading-relaxed text-base mb-6 font-semibold">
-                        במקום לבזבז יציאות פיזיות יקרות על הנתב, אנחנו משתמשים בשיטת 
-                        <span class="eng-box text-sm">Router on a Stick</span>. 
-                        אנחנו לוקחים כבל פיזי בודד, מחברים אותו ליציאה מהירה בנתב למשל 
-                        <span class="eng-box text-sm">GigabitEthernet 0/0</span>, 
-                        ומגדירים את הצד של המתג כערוץ 
-                        <span class="eng-box text-sm">Trunk</span> 
-                        שיודע להעביר את כל תגיות ה-VLAN על כבל אחד.
-                    </p>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-6">
-                        <div class="lg:col-span-7 bg-[var(--cream)] p-6 rounded-2xl border-2 border-[var(--line)] space-y-5">
-                            <div class="text-right text-base text-[var(--ink)] font-black">איך יציאה פיזית בודדת מתפצלת לוגית?</div>
-                            
-                            <div class="space-y-4">
-                                <div class="bg-[var(--paper)] p-5 rounded-xl border-2 border-[var(--line)] shadow-sm text-right">
-                                    <span class="text-[var(--red-text)] font-black text-base block mb-2">1. הפיצול הלוגי Subinterfaces</span>
-                                    <p class="text-sm text-[var(--muted)] font-bold leading-relaxed">
-                                        מפצלים את הממשק הפיזי <span class="eng-box text-xs">Gi0/0</span> בעזרת נקודה:
-                                        <br>
-                                        <span class="eng-box text-xs font-bold mt-1">Gi0/0.10</span> עבור <span class="eng-box text-xs">VLAN 10</span>
-                                        ו-
-                                        <span class="eng-box text-xs font-bold mt-1">Gi0/0.20</span> עבור <span class="eng-box text-xs">VLAN 20</span>.
-                                    </p>
-                                </div>
-                                
-                                <div class="bg-[var(--paper)] p-5 rounded-xl border-2 border-[var(--line)] shadow-sm text-right">
-                                    <span class="text-[var(--red-text)] font-black text-base block mb-2">2. התגיות Encapsulation dot1Q</span>
-                                    <p class="text-sm text-[var(--muted)] font-bold leading-relaxed">
-                                        מורים לכל תת-ממשק לוגי לאיזה מספר VLAN הוא משויך. הנתב קורא ומסיר את התג בכניסה, ומוסיף תג ביציאה:
-                                        <br>
-                                        <span class="eng-box text-xs font-bold mt-1">encapsulation dot1Q 10</span>
-                                    </p>
-                                </div>
-                                
-                                <div class="bg-[var(--paper)] p-5 rounded-xl border-2 border-[var(--line)] shadow-sm text-right">
-                                    <span class="text-[var(--red-text)] font-black text-base block mb-2">3. השער Default Gateway</span>
-                                    <p class="text-sm text-[var(--muted)] font-bold leading-relaxed">
-                                        כל תת-ממשק מקבל כתובת IP משלו המתפקדת ככתובת השער של רשת ה-VLAN הספציפית שלו:
-                                        <br>
-                                        <span class="eng-box text-xs font-bold mt-1">ip address 192.168.10.1 255.255.255.0</span>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5 bg-[var(--paper)] text-[var(--ink)] rounded-2xl p-6 border-2 border-[var(--line)] shadow-sm flex flex-col justify-between items-center relative">
-                            <div class="w-full text-center border-b-2 border-[var(--line)] pb-3">
-                                <span class="bg-[var(--red-soft)] text-[var(--red-text)] border border-[var(--red-edge)] text-xs font-bold px-3 py-1 rounded-full uppercase">סכמת RoaS ויזואלית</span>
-                                <h3 class="font-extrabold text-base mt-2 eng-box bg-transparent border-none">Router on a Stick</h3>
-                            </div>
-
-                            <div class="my-6 w-full flex flex-col items-center gap-2 relative">
-                                <div class="w-20 h-20 rounded-full bg-[var(--cream)] border-2 border-[var(--red)] flex flex-col items-center justify-center shadow-md z-10">
-                                    <span class="code-font text-xs font-extrabold text-[var(--red-text)]">Router R1</span>
-                                </div>
-                                <div class="w-2 bg-[var(--red)] h-20 rounded-full"></div>
-                                <div class="w-40 bg-[var(--cream)] border-2 border-[var(--line)] rounded-xl p-3 flex flex-col items-center shadow-sm z-10">
-                                    <span class="code-font text-xs font-bold text-[var(--ink)]">Switch Layer 2</span>
-                                </div>
-                            </div>
-
-                            <p class="text-xs text-[var(--muted)] text-center font-medium leading-relaxed bg-[var(--cream)] p-2.5 rounded-xl border border-[var(--line)] w-full">
-                                הכבל הפיזי היחיד מעביר את כל המידע המתוייג אל הנתב וממנו חזרה למתג.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t-2 border-[var(--line)]">
-                        <span class="text-xs text-[var(--muted)] block mb-2 font-bold">הצצה לפקודות סיסקו האמיתיות Cisco IOS CLI:</span>
-                        <div class="term">
-                        <div class="term-bar"><div class="term-dots"><i></i><i></i><i></i></div></div>
-                        <div class="term-body">
-                            <div class="term-line"><span class="t-p">Router(config)#</span> <span class="t-k">interface GigabitEthernet 0/0.10</span></div>
-                            <div class="term-line"><span class="t-p">Router(config-subif)#</span> <span class="t-k">encapsulation dot1Q 10</span></div>
-                            <div class="term-line"><span class="t-p">Router(config-subif)#</span> <span class="t-k">ip address 192.168.10.1 255.255.255.0</span></div>
-                            <div class="term-line"><span class="t-p">Router(config-subif)#</span> <span class="t-k">interface GigabitEthernet 0/0.20</span></div>
-                            <div class="term-line"><span class="t-p">Router(config-subif)#</span> <span class="t-k">encapsulation dot1Q 20</span></div>
-                            <div class="term-line"><span class="t-p">Router(config-subif)#</span> <span class="t-k">ip address 192.168.20.1 255.255.255.0</span></div>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-                
-                <div class="flex justify-between">
-                    <button onclick="switchStep(1)" class="sim-btn btn-ghost">חזרה לפרדוקס</button>
-                    <button onclick="switchStep(3)" class="sim-btn btn-primary">לסימולטור הגשר הלוגי</button>
-                </div>
-            </div>
-
-            <!-- STEP 3 -->
-            <div id="step-3" class="step-container space-y-6 hidden">
+    <div class="bg-[var(--paper)] border-b-2 border-[var(--line)] px-4 py-2"><nav class="tabs-nav"><button class="tab-btn active" onclick="show(0)">01. מה זה ולמה</button><button class="tab-btn" onclick="show(1)">02. מצבי משתמש</button><button class="tab-btn" onclick="show(2)">03. מה קורה בלי</button><button class="tab-btn" onclick="show(3)">04. סימולטור הגשר הלוגי</button></nav></div><main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6"><div class="step-container space-y-6"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מה זה ראוטר על מקל?</h2><div class="text-base leading-8 space-y-2"><p>כל VLAN הוא כמו <b>כיתה נפרדת</b> עם דלת סגורה. מחשבים באותה כיתה מדברים ביניהם, אבל לא עם כיתה אחרת.</p><p>הראוטר הוא <b>המסדרון</b> שמחבר בין הכיתות. הוא מחובר למתג בכבל <b>אחד</b>, ולכן קוראים לזה "ראוטר על מקל".</p></div></div><div class="sim-card"><h2 class="text-xl font-bold mb-3">מה המטרה?</h2><div class="text-base leading-8 space-y-2"><p><b>לאפשר למחשבים מ־VLAN שונים לדבר</b>, ולחסוך כבלים ויציאות בראוטר.</p><p><b>תת־ממשק:</b> מחלקים יציאה אחת לכמה יציאות "וירטואליות", אחת לכל VLAN: <span class="code-font">G0/0.10</span> ו־<span class="code-font">G0/0.20</span>.</p><p><b>שער ברירת מחדל:</b> הכתובת בראוטר שאליה המחשב שולח כל מה שמיועד לרשת אחרת.</p><p><b>Trunk:</b> הכבל שמעביר כמה VLAN יחד. <b>תג 802.1Q</b> הוא המדבקה שאומרת לאיזה VLAN שייכת ההודעה.</p></div></div></div><div class="step-container space-y-6 hidden"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מצבי המשתמש בראוטר</h2><div class="text-base leading-8 space-y-2"><p>ככל שיורדים ברשימה, מותר לשנות יותר.</p><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>User EXEC</b> <span class="code-font">Router&gt;</span><br>רק להסתכל, בדיקות בסיסיות. פקודה לדוגמה: <span class="code-font">enable</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Privileged EXEC</b> <span class="code-font">Router#</span><br>לראות את כל ההגדרות. פקודה לדוגמה: <span class="code-font">configure terminal</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Global Config</b> <span class="code-font">Router(config)#</span><br>לשנות הגדרות בראוטר. פקודה לדוגמה: <span class="code-font">interface g0/0.10</span></div><div class="border-2 border-[var(--line)] rounded-xl p-3"><b>Sub-interface</b> <span class="code-font">Router(config-subif)#</span><br>להגדיר VLAN אחד. פקודה לדוגמה: <span class="code-font">encapsulation dot1Q 10</span></div></div></div><div class="sim-card"><h2 class="text-xl font-bold mb-3">ההגדרה המלאה, לפי הסדר</h2><div class="text-base leading-8 space-y-2"><pre dir="ltr" class="code-font text-sm w-full overflow-x-auto" style="display:block">enable
+configure terminal
+interface g0/0
+no shutdown
+interface g0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+interface g0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+end</pre><p>ובמתג, ביציאה שמחוברת לראוטר: <span class="code-font">switchport mode trunk</span></p></div></div></div><div class="step-container space-y-6 hidden"><div class="sim-card"><h2 class="text-xl font-bold mb-3">מה קורה אם אין ראוטר?</h2><div class="text-base leading-8 space-y-2"><p>✅ PC1 ו־PC2 (שניהם ב־VLAN 10) <b>ממשיכים לדבר</b>, כי המתג מספיק.</p><p>❌ PC1 ו־PC3 (VLAN שונים) <b>לא יכולים לדבר</b>. ה־ping נכשל.</p><p><b>למה?</b> PC1 מחפש את שער ברירת המחדל, ואף אחד לא עונה. המתג (שכבה 2) לא מעביר בין VLAN.</p><p><b>יש פתרון אחר?</b> כן, מתג שכבה 3 שיודע לנתב בעצמו.</p><p><b>נסו בעצמכם:</b> בסימולטור הסירו את הסימון "יש ראוטר" ושלחו חבילה.</p></div></div></div><!-- STEP 3 -->
+            <div class="step-container space-y-6 hidden">
                 <div class="bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl p-6 md:p-8 shadow-sm">
                     <div class="sim-card sim-main border-0 shadow-none p-0">
                         <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
@@ -697,7 +475,8 @@
                                         <option value="pc4">PC4 · VLAN 20</option>
                                     </select>
                                 </div>
-                                <button class="sim-btn btn-primary" id="sendBtn">שלח חבילה</button>
+                                <label class="text-sm font-bold flex gap-2"><input type="checkbox" id="routerChk" checked> יש ראוטר</label>
+<button class="sim-btn btn-primary" id="sendBtn">שלח חבילה</button>
                                 <button class="sim-btn btn-ghost" id="resetBtn">איפוס</button>
                             </div>
 
@@ -723,7 +502,8 @@
                     <!-- CLI -->
                     <div class="sim-card mt-6">
                         <h2 class="text-lg font-bold mb-3">תרגול שורת פקודות Cisco IOS — R1</h2>
-                        <div class="term">
+                        <p class="text-sm mb-2">הקלידו פקודה ולחצו Enter. הסדר המלא נמצא בלשונית 02.</p>
+<div class="term">
                             <div class="term-bar"><div class="term-dots"><i></i><i></i><i></i></div></div>
                             <div class="terminal" id="terminal">
                             <div class="ln">R1 con0 is now available</div>
@@ -737,170 +517,11 @@
                     </div>
                 </div>
 
-                <div class="flex justify-between">
-                    <button onclick="switchStep(2)" class="sim-btn btn-ghost">חזרה להסבר</button>
-                    <button onclick="switchStep(4)" class="sim-btn btn-primary">המשך לאתגר ה-AI</button>
                 </div>
-            </div>
-
-            <!-- STEP 4 -->
-            <div id="step-4" class="step-container space-y-6 hidden">
-                <div class="bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl p-6 md:p-8 shadow-sm">
-                    <div class="flex justify-between items-start flex-wrap gap-4 border-b-2 border-[var(--line)] pb-4">
-                        <div>
-                            <span class="bg-[var(--cream)] border border-[var(--line)] text-xs px-3 py-1 rounded-full font-extrabold uppercase">אתגר פתרון תקלות AI</span>
-                            <h2 class="text-2xl font-black text-[var(--ink)] mt-2">לחקור את אסף: למה הפינג לא עובד?</h2>
-                            <p class="text-[var(--muted)] text-sm font-semibold mt-1">
-                                אסף, טכנאי זוטר במחלקה שלך, הגדיר תשתית <span class="eng-box text-xs">Router on a Stick</span> בקמפוס אבל התקשורת מתה. חקור אותו בשאלות בצ'אט כדי למצוא את המחדל!
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-6">
-                        <div class="md:col-span-4 bg-[var(--cream)] p-6 rounded-2xl border-2 border-[var(--line)] space-y-4 text-center">
-                            <div class="w-16 h-16 bg-[var(--paper)] border-2 border-[var(--red)] rounded-full flex items-center justify-center mx-auto text-2xl shadow-sm">
-                                🙇‍♂️
-                            </div>
-                            <div>
-                                <h3 class="font-extrabold text-[var(--ink)] text-base">אסף</h3>
-                                <p class="text-xs text-[var(--muted)] font-bold mt-2">"אני בטוח ב-100% שהגדרתי את ה-dot1Q וה-IP הנכונים בתתי-הממשקים!"</p>
-                            </div>
-                        </div>
-
-                        <div class="md:col-span-8 bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl flex flex-col h-[400px] overflow-hidden">
-                            <div id="chat-messages" class="flex-grow overflow-y-auto p-4 space-y-3 flex flex-col">
-                                <div class="bg-[var(--cream)] p-4 rounded-xl border border-[var(--line)] max-w-[85%] self-start text-sm text-[var(--ink)] shadow-sm font-semibold">
-                                    <span class="text-xs font-black text-[var(--red)] block mb-1 code-font">ASAF_JUNIOR_ADMIN</span>
-                                    היי! הגדרתי את הממשקים G0/0.10 ו-G0/0.20 אבל הפינג נכשל. מה לדעתך כדאי לבדוק?
-                                </div>
-                            </div>
-                            
-                            <div class="p-3 border-t-2 border-[var(--line)] bg-[var(--cream)] flex gap-2">
-                                <input type="text" id="chat-input" onkeypress="handleChatKey(event)" placeholder="שאל את אסף שאלה..." class="flex-grow bg-[var(--paper)] text-[var(--ink)] font-bold border-2 border-[var(--line)] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-[var(--red)]">
-                                <button onclick="sendChatMessage()" class="sim-btn btn-primary text-xs px-5">שלח</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex justify-between">
-                    <button onclick="switchStep(3)" class="sim-btn btn-ghost">חזרה למעבדה</button>
-                    <button id="btn-to-step-5" onclick="switchStep(5)" class="sim-btn btn-primary disabled:opacity-40" disabled>עבור לדוח סיום המשימה</button>
-                </div>
-            </div>
-
-            <!-- STEP 5 -->
-            <div id="step-5" class="step-container space-y-6 hidden">
-                <div class="bg-[var(--paper)] border-2 border-[var(--line)] rounded-2xl p-6 md:p-8 shadow-sm">
-                    <span class="text-[var(--red-text)] text-xs font-extrabold uppercase tracking-wider">משוב עמיתים וסגירת דוח</span>
-                    <h2 class="text-2xl font-black text-[var(--ink)] mt-1 mb-4 flex items-center gap-2">
-                        <span>תעודת מהנדס</span>
-                        <span class="eng-box text-lg">Inter-VLAN</span>
-                        <span>שלך מוכנה!</span>
-                    </h2>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-[var(--cream)] p-6 rounded-2xl border-2 border-[var(--line)] space-y-4">
-                            <h3 class="font-extrabold text-[var(--ink)] text-base">רפלקציה עצמית למורה</h3>
-                            <div class="space-y-4">
-                                <div>
-                                    <label class="block text-xs font-extrabold text-[var(--muted)] mb-1">מדוע תתי-ממשקים לא יעבדו אם הממשק הפיזי כבוי?</label>
-                                    <textarea id="reflection-q1" class="w-full bg-[var(--paper)] border-2 border-[var(--line)] rounded-xl p-3 text-xs text-[var(--ink)] font-semibold" rows="3" placeholder="הסבר בקצרה..."></textarea>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-extrabold text-[var(--muted)] mb-1">מה חשיבות פקודת encapsulation dot1Q?</label>
-                                    <textarea id="reflection-q2" class="w-full bg-[var(--paper)] border-2 border-[var(--line)] rounded-xl p-3 text-xs text-[var(--ink)] font-semibold" rows="3" placeholder="הסבר בקצרה..."></textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-[var(--cream)] p-6 rounded-2xl border-2 border-[var(--line)] flex flex-col justify-between">
-                            <div>
-                                <h3 class="font-extrabold text-[var(--ink)] text-base mb-1">שתף הצלחה עם החברים</h3>
-                                <div class="bg-[var(--paper)] p-4 rounded-xl border-2 border-[var(--line)] code-font text-xs flex justify-between items-center text-[var(--term)] font-bold shadow-sm my-3">
-                                    <span id="share-code">NET-ACAD-CLASS7-PENDING</span>
-                                    <button onclick="copyShareCode()" class="sim-btn btn-ghost text-xs py-1 px-3">העתק</button>
-                                </div>
-                            </div>
-
-                            <button onclick="exportTeacherReport()" class="sim-btn btn-primary w-full py-3">ייצא דוח מסכם למורה</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="border-t-2 border-[var(--line)] bg-[var(--paper)] py-4 px-4 text-center mt-6">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[var(--muted)] font-semibold">
-            <p>שיעור 7 מתוך 10 // אקדמיית השותפים // בהצלחה</p>
-            <span class="text-[var(--red-text)] font-bold">© 2026 NET_ACADEMY</span>
-        </div>
-    </footer>
-
-    <!-- MAIN JAVASCRIPT LOGIC -->
-    <script>
-        let xp = 445;
-        let activeStep = 1;
-        let currentLevel = "טכנאי רשתות מתקדם";
-        let hasPassedAi = false;
-
-        const xpCounter = document.getElementById('xp-counter');
-
-        window.onload = function() {
-            loadSavedProgress();
-            drawLinks();
-        };
-
-        function toggleDark() {
-            document.body.classList.toggle('dark');
-        }
-
-        function loadSavedProgress() {
-            xpCounter.innerText = xp;
-            switchStep(1);
-        }
-
-        function switchStep(stepNum) {
-            for (let i = 1; i <= 5; i++) {
-                document.getElementById(`step-${i}`).classList.add('hidden');
-                const btn = document.getElementById(`btn-step-${i}`);
-                if (btn) btn.classList.remove('active');
-            }
-
-            document.getElementById(`step-${stepNum}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`btn-step-${stepNum}`);
-            if (activeBtn) activeBtn.classList.add('active');
-
-            activeStep = stepNum;
-            if (stepNum === 3) {
-                setTimeout(drawLinks, 50);
-            }
-        }
-
-        function addXP(amount) {
-            xp += amount;
-            xpCounter.innerText = xp;
-        }
-
-        function answerScenario(choice) {
-            const feedback = document.getElementById('scenario-feedback');
-            feedback.classList.remove('hidden');
-
-            if (choice === 2) {
-                feedback.className = 'mt-4 p-4 rounded-xl text-sm font-bold border-2 bg-emerald-50 text-emerald-800 border-emerald-300';
-                feedback.innerHTML = `נכון מאוד! שיטת Router on a Stick מאפשרת להשתמש בממשק פיזי בודד ולחתוך אותו לוגית לעשרות תתי-ממשקים עצמאיים.`;
-                addXP(25);
-            } else {
-                feedback.className = 'mt-4 p-4 rounded-xl text-sm font-bold border-2 bg-red-50 text-red-800 border-red-300';
-                feedback.innerHTML = `בחירה פחות מקצועית. מתיחת כבלים פיזיים רבים היא בזבוז משאבים משווע.`;
-                addXP(5);
-            }
-        }
-
-        /* ================= SIMULATOR LOGIC ================= */
+</main>
+<script>
+function toggleDark(){document.body.classList.toggle("dark")}
+/* ================= SIMULATOR LOGIC ================= */
         (function(){
             const $ = id => document.getElementById(id);
             const svg = $('svgLines'), topo = $('topoArea'), stage = $('simStage'), pk = $('packetMarker');
@@ -965,7 +586,7 @@
                 if(s === d){ routeInfo.textContent = 'בחרו יעד שונה מהמקור'; return; }
                 routeInfo.textContent = s.vlan === d.vlan
                     ? `אותו VLAN — מעבר דרך המתג בלבד`
-                    : `חוצה VLANים — עובר דרך R1`;
+                    : ($('routerChk').checked ? 'חוצה VLANים — עובר דרך R1' : 'אין ראוטר — החבילה לא תגיע');
             }
 
             function buildSteps(srcKey, dstKey){
@@ -974,6 +595,15 @@
                 const pcStop = p => ({x:p.x, y:p.y - 22});
                 const swStop = side => ({x:50 + side*21, y:SW.y});
                 const rtStop = side => ({x:50 + side*21, y:RT.y});
+
+                if(s.vlan !== d.vlan && !$('routerChk').checked){
+                    const f = {srcMac:s.mac, dstMac:'FF:FF (לכולם)', srcIp:s.ip, dstIp:gw[s.vlan].ip, tag:null};
+                    return [
+                        {node:srcKey, pos:pcStop(s), frame:f, title:`${s.name} מחפש את השער`, note:'שואל: מי הראוטר? (הודעת ARP)'},
+                        {node:'switch', pos:swStop(sSide), frame:f, title:'המתג מפיץ רק בתוך ה-VLAN', note:`השאלה לא עוברת ל-VLAN ${d.vlan}.`},
+                        {node:srcKey, pos:pcStop(s), frame:f, title:'❌ אין תשובה', note:`אין ראוטר, ולכן החבילה לא יוצאת אל ${d.name}.`},
+                    ];
+                }
 
                 if(s.vlan === d.vlan){
                     const frame = {srcMac:s.mac, dstMac:d.mac, srcIp:s.ip, dstIp:d.ip, tag:null};
@@ -1111,7 +741,7 @@
                 stepIdx = 0; prevFrame = null;
                 buildDots();
                 renderStep(true);
-                addXP(10);
+                
                 setPlaying(autoChk.checked);
             });
 
@@ -1125,95 +755,38 @@
             nextBtn.addEventListener('click', () => { if(stepIdx < steps.length - 1){ setPlaying(false); stepIdx++; renderStep(false); } });
             resetBtn.addEventListener('click', resetAnim);
 
+            $('routerChk').addEventListener('change', e => {
+                const on = e.target.checked;
+                $('node-router').style.opacity = on ? 1 : .2;
+                $('lk-router').style.display = on ? '' : 'none';
+                updateRouteInfo(); resetAnim();
+            });
             updateRouteInfo();
             resetAnim();
         })();
 
-        /* ================= CLI SIMULATOR ================= */
-        const terminal = document.getElementById('terminal');
-        const promptText = document.getElementById('promptText');
-        const cliInput = document.getElementById('cliInput');
-        let mode = 'user';
-        let currentIf = null;
-        const ifState = {
-            'gi0/0.10':{ip:null, up:false},
-            'gi0/0.20':{ip:null, up:false},
-        };
-
-        function prompt(){
-            if(mode==='user') return 'Router>';
-            if(mode==='priv') return 'Router#';
-            if(mode==='config') return 'Router(config)#';
-            if(mode==='subif') return 'Router(config-subif)#';
-            return 'Router>';
-        }
-        function printLine(text){
-            const div = document.createElement('div');
-            div.className='ln';
-            div.textContent = text;
-            terminal.insertBefore(div, terminal.querySelector('.prompt-line'));
-            terminal.scrollTop = terminal.scrollHeight;
-        }
-
-        function handleCommand(cmdRaw){
-            const cmd = cmdRaw.trim();
-            printLine(prompt()+' '+cmdRaw);
-            if(cmd==='') return;
-            const low = cmd.toLowerCase();
-
-            if(low==='enable' || low==='en'){ mode='priv'; return; }
-            if(low==='configure terminal' || low==='conf t'){ mode='config'; return; }
-            if(low.startsWith('interface ')){
-                currentIf = low.replace('interface ','').trim(); mode='subif'; return;
-            }
-            if(low==='no shutdown'){
-                ifState[currentIf].up = true;
-                printLine(`%LINK-3-UPDOWN: Interface ${currentIf}, changed state to up`);
-                return;
-            }
-            if(low==='show ip interface brief'){
-                printLine('Interface IP-Address OK? Status Protocol');
-                printLine('GigabitEthernet0/0 unassigned YES manual administratively down down');
-                return;
-            }
-            printLine('Command executed successfully');
-        }
-
-        cliInput.addEventListener('keydown', (e)=>{
-            if(e.key==='Enter'){
-                const val = cliInput.value;
-                cliInput.value='';
-                handleCommand(val);
-                promptText.textContent = prompt();
-            }
-        });
-
-        function sendChatMessage() {
-            const input = document.getElementById('chat-input');
-            const messageText = input.value.trim();
-            if (!messageText) return;
-            const messagesArea = document.getElementById('chat-messages');
-            messagesArea.innerHTML += `<div class="bg-[var(--red)] text-white p-3 rounded-xl max-w-[85%] self-end text-xs font-semibold">אתה: ${messageText}</div>`;
-            input.value = '';
-            
-            setTimeout(() => {
-                messagesArea.innerHTML += `<div class="bg-[var(--cream)] p-3 rounded-xl border border-[var(--line)] max-w-[85%] self-start text-xs font-semibold">אסף: בדקתי את הממשק הפיזי G0/0 והדלקתי אותו עם no shutdown! הכל עובד עכשיו מצוין!</div>`;
-                messagesArea.scrollTop = messagesArea.scrollHeight;
-                if (!hasPassedAi) {
-                    hasPassedAi = true;
-                    addXP(100);
-                    document.getElementById('btn-to-step-5').disabled = false;
-                }
-            }, 1000);
-        }
-
-        function copyShareCode() {
-            alert("קוד ההישג הועתק!");
-        }
-
-        function exportTeacherReport() {
-            alert("הדוחו" + "ת הורדו בהצלחה!");
-        }
-    </script>
+        
+const term=document.getElementById('terminal'),pr=document.getElementById('promptText'),inp=document.getElementById('cliInput');
+const P={user:'Router>',priv:'Router#',config:'Router(config)#',if:'Router(config-if)#',sub:'Router(config-subif)#'};
+let mode='user';
+function out(t){const d=document.createElement('div');d.className='ln';d.textContent=t;term.insertBefore(d,term.querySelector('.prompt-line'));}
+inp.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const raw=inp.value.trim(),c=raw.toLowerCase().replace(/\s+/g,' ');inp.value='';out(P[mode]+' '+raw);
+  const cfg=['config','if','sub'].includes(mode);
+  if(!c)return;
+  if(mode==='user'&&(c==='enable'||c==='en'))mode='priv';
+  else if(mode==='priv'&&(c==='configure terminal'||c==='conf t'))mode='config';
+  else if(cfg&&/^(interface|int) (g|gi|gigabitethernet) ?0\/0(\.(10|20))?$/.test(c))mode=c.includes('.')?'sub':'if';
+  else if(cfg&&c==='end')mode='priv';
+  else if(c==='exit')mode={user:'user',priv:'user',config:'priv',if:'config',sub:'config'}[mode];
+  else if(!(mode==='if'&&c==='no shutdown'||mode==='sub'&&/^(encapsulation dot1q (10|20)|ip address 192\.168\.(10|20)\.1 255\.255\.255\.0)$/.test(c)))out('% הפקודה לא מתאימה למצב הזה, או שיש בה טעות');
+  pr.textContent=P[mode];term.scrollTop=term.scrollHeight;
+});
+function show(n){
+  document.querySelectorAll('.step-container').forEach((x,i)=>x.classList.toggle('hidden',i!==n));
+  document.querySelectorAll('.tab-btn').forEach((x,i)=>x.classList.toggle('active',i===n));
+}
+</script>
 </body>
 </html>
